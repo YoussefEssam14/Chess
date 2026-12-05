@@ -414,8 +414,8 @@ void applyMove(Game *game, Move *move)
     Piece dest  = game->board[to.x][to.y];
 
     
-    char *lastMove = (char*)malloc(6);
-    sprintf(lastMove,"%c%d%c%d",from.y + 'a',8-from.x,to.y + 'a' , 8- to.x);
+    char *lastMove = (char*)malloc(32);
+    snprintf(lastMove, 32, "%c%d%c%d", from.y + 'a', 8 - from.x, to.y + 'a', 8 - to.x);
 
     // Save move info
     // We change it later 

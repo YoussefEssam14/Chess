@@ -85,18 +85,19 @@ void runMainMenu(void)
                     if (fp)
                     {
                         Game *game = (Game*)malloc(sizeof(Game));
-                        if (game && loadGame(fp, game))
+                        Node *gameStack = initializeStack();
+                        Node *redoStack = initializeStack();
+                        if (game && loadGame(fp, game, &gameStack))
                         {
                             fclose(fp);
                             printf("Game loaded successfully!\n");
                             pause();
-                            
-                            Node *gameStack = initializeStack();
-                            Node *redoStack = initializeStack();
-                            push(&gameStack, *game);
-                            
+
+                            if (isEmptyStack(gameStack))
+                                push(&gameStack, *game);
+
                             playGame(game, &gameStack, &redoStack);
-                            
+
                             clearStack(&gameStack);
                             clearStack(&redoStack);
                             free(game);
@@ -104,6 +105,8 @@ void runMainMenu(void)
                         else
                         {
                             if (fp) fclose(fp);
+                            clearStack(&gameStack);
+                            if (game) free(game);
                             printf("Failed to load game.\n");
                             pause();
                         }
@@ -225,7 +228,7 @@ void playGame(Game *game, Node **gameStack, Node **redoStack)
                         FILE *fp = fopen(filename, "wb");
                         if (fp)
                         {
-                            if (saveGame(fp, game))
+                            if (saveGame(fp, game, *gameStack))
                             {
                                 printf("Game saved successfully!\n");
                             }
@@ -257,7 +260,7 @@ void playGame(Game *game, Node **gameStack, Node **redoStack)
                 FILE *fp = fopen(filename, "wb");
                 if (fp)
                 {
-                    if (saveGame(fp, game))
+                    if (saveGame(fp, game, *gameStack))
                     {
                         printf("Game saved successfully!\n");
                     }
@@ -288,18 +291,22 @@ void playGame(Game *game, Node **gameStack, Node **redoStack)
                     FILE *fp = fopen(filename, "rb");
                     if (fp)
                     {
-                        if (loadGame(fp, game))
+                        Node *loadedStack = initializeStack();
+                        if (loadGame(fp, game, &loadedStack))
                         {
                             fclose(fp);
                             printf("Game loaded successfully!\n");
-                            
-                            // Clear stacks and push new state
+
+                            // Clear stacks and set loaded state
                             clearStack(gameStack);
                             clearStack(redoStack);
-                            push(gameStack, *game);
+                            *gameStack = loadedStack;
+                            if (isEmptyStack(*gameStack))
+                                push(gameStack, *game);
                         }
                         else
                         {
+                            clearStack(&loadedStack);
                             fclose(fp);
                             printf("Failed to load game.\n");
                         }
@@ -505,7 +512,7 @@ void handleGameEnd(Game *game)
             FILE *fp = fopen(filename, "wb");
             if (fp)
             {
-                if (saveGame(fp, game))
+                if (saveGame(fp, game, NULL))
                 {
                     printf("Game saved successfully!\n");
                 }

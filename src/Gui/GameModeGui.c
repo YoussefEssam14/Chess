@@ -233,7 +233,6 @@ gamegui *initGameScreenGui(SDL_Renderer *renderer, Game *initialGame)
     //Initalize square colors
     currentLight = lightSquare[colorCounter];
     currentDark = darkSquare[colorCounter];
-    //
     if (!renderer) {
         fprintf(stderr, "Error: NULL renderer passed to initGameScreenGui\n");
         return NULL;
@@ -241,7 +240,6 @@ gamegui *initGameScreenGui(SDL_Renderer *renderer, Game *initialGame)
     
 
 
-    //
     if (!initialGame) {
         fprintf(stderr, "Error: NULL game passed to initGameScreenGui\n");
         return NULL;
@@ -258,7 +256,6 @@ gamegui *initGameScreenGui(SDL_Renderer *renderer, Game *initialGame)
     }
 
 
-    //
     gamegui *gui = calloc(1, sizeof(gamegui)); //allocate and initialize with 0
     if (!gui) {
         fprintf(stderr, "Error: Failed to allocate memory for GUI\n");
@@ -320,15 +317,6 @@ gamegui *initGameScreenGui(SDL_Renderer *renderer, Game *initialGame)
         fprintf(stderr,"Warning: Failed to load the draw agreement button texture\n");
     }
     
-    // gui->capBlack.texture = loadtexture("assets/capblack(2).png", renderer);
-    // if (!gui->capBlack.texture) {
-    //     fprintf(stderr, "Warning: Failed to load black capture button texture\n");
-    // }
-    
-    // gui->capWhite.texture = loadtexture("assets/capwhite(2).png", renderer);
-    // if (!gui->capWhite.texture) {
-    //     fprintf(stderr, "Warning: Failed to load white capture button texture\n");
-    // }
     //Set initial music texture is running
     gui->runMusic.texture = loadtexture("assets/musicrun.png",renderer);
     if(!gui->runMusic.texture){
@@ -359,8 +347,6 @@ gamegui *initGameScreenGui(SDL_Renderer *renderer, Game *initialGame)
     gui->save.rect = (SDL_Rect){margin + (bw + button_spacing) * 2, button_start_y - bh * 1.2, bw, bh};
     gui->back.rect = (SDL_Rect){margin + (bw + button_spacing) * 3, button_start_y - bh * 1.2, bw, bh};
     gui->drawAgreement.rect = (SDL_Rect){margin + (bw + button_spacing) * 4,button_start_y - bh * 1.2 , bw ,bh};
-    // gui->capWhite.rect = (SDL_Rect){WINDOW_WIDTH - BUTTON_WIDTH - WINDOW_WIDTH * 0.20 , WINDOW_HEIGHT * 0.05, bw, bh};
-    // gui->capBlack.rect = (SDL_Rect){WINDOW_WIDTH - BUTTON_WIDTH - WINDOW_WIDTH * 0.00, WINDOW_HEIGHT * 0.05, bw, bh};
     gui->runMusic.rect = (SDL_Rect){margin + (bw + button_spacing) * 5.5,button_start_y - bh * 1.2,bw,bh};
     gui->arrowForward.rect = (SDL_Rect){g_boardOffset + g_squareSize *9.50, 0 , 45,45};
     gui->arrowBack.rect = (SDL_Rect){g_boardOffset + g_squareSize *8.50, 0, 45,45};
@@ -583,8 +569,6 @@ void destroyGameScreenGui(gamegui *gui)
     if (gui->undo.texture) SDL_DestroyTexture(gui->undo.texture);
     if (gui->redo.texture) SDL_DestroyTexture(gui->redo.texture);
     if (gui->back.texture) SDL_DestroyTexture(gui->back.texture);
-    // if (gui->capWhite.texture) SDL_DestroyTexture(gui->capWhite.texture);
-    // if (gui->capBlack.texture) SDL_DestroyTexture(gui->capBlack.texture);
     if (gui->currentTurn.texture) SDL_DestroyTexture(gui->currentTurn.texture);
     if (gui->whiteTurnTex) SDL_DestroyTexture(gui->whiteTurnTex);
     if (gui->blackTurnTex) SDL_DestroyTexture(gui->blackTurnTex);
@@ -754,16 +738,6 @@ void renderGameScreenGui(SDL_Renderer *renderer, gamegui *gui, Game *game,
 
 
 
-    // Draw captured pieces
-    // for(int c=0; c<2; c++)
-    // {
-    //     for(int i=0; i<16; i++)
-    //     {
-    //         SDL_Texture *t = gui->capturedPieces[c][i].texture;
-    //         if(t) SDL_RenderCopy(renderer, t, NULL, &gui->capturedPieces[c][i].rect);
-    //     }
-    // }
-    //Draw move history
 
 int counter = game->hashCount;
 
@@ -899,11 +873,6 @@ if (startIndex > 0) {
             
             SDL_Rect panel = {baseX, baseY, panelWidth, panelHeight};
             
-            // // Draw background panel
-            // SDL_Color bgColor = {40, 40, 40, 255};
-            // SDL_SetRenderDrawColor(renderer, bgColor.r, bgColor.g, bgColor.b, bgColor.a);
-            // SDL_RenderFillRect(renderer, &panel);
-            
             // Draw border
             SDL_Color borderColor = {100, 100, 100, 255};
             SDL_SetRenderDrawColor(renderer, borderColor.r, borderColor.g, borderColor.b, borderColor.a);
@@ -1023,8 +992,6 @@ if (startIndex > 0) {
     SDL_RenderCopy(renderer, gui->redo.texture, NULL, &gui->redo.rect);
     SDL_RenderCopy(renderer, gui->save.texture, NULL, &gui->save.rect);
     SDL_RenderCopy(renderer,gui->drawAgreement.texture,NULL,&gui->drawAgreement.rect);
-    // SDL_RenderCopy(renderer, gui->capWhite.texture, NULL, &gui->capWhite.rect);
-    // SDL_RenderCopy(renderer, gui->capBlack.texture, NULL, &gui->capBlack.rect);
     SDL_RenderCopy(renderer,gui->arrowBack.texture,NULL,&gui->arrowBack.rect);
     SDL_RenderCopy(renderer,gui->arrowForward.texture,NULL,&gui->arrowForward.rect);
     // Draw turn indicator
@@ -1390,16 +1357,16 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
 
             // Show Message Box show current state
             if(move.moveType == PAWN_PROMOTION)
-                {//showGameMessage(app->window,"Move Type","👑 Pawn promoted!");
+                {
                 playSoundEffect(gui->sEffect.promotion);}
             else if(move.moveType == CASTLE_KINGSIDE)
-                {//showGameMessage(app->window,"Move Type","🏰 Castling King Side performed!");
+                {    
                 playSoundEffect(gui->sEffect.castling);}
             else if(move.moveType == CASTLE_QUEENSIDE)
-                {//showGameMessage(app->window,"Move Type","🏰 Castling Queen Side performed!");
+                {    
                 playSoundEffect(gui->sEffect.castling);}
             else if(move.moveType == EN_PASSENT)
-                {//showGameMessage(app->window,"Move Type","⚔️  En Passant capture!");
+                {    
                 playSoundEffect(gui->sEffect.enpassent);}
             else if(move.moveType == NORMAL_MOVE)
                     playSoundEffect(gui->sEffect.normalMove);
@@ -1413,10 +1380,7 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
             break;
             case CHECK:
                 playSoundEffect(gui->sEffect.check);
-                //if(newGame.currentPlayer == WHITE)
-                    //howGameMessage(app->window,"Warning","⚠️  CHECK! White King under attack!");
-                //else
-                    //showGameMessage(app->window,"Warning","⚠️  CHECK! Black King under attack!");
+
                 break;
             case CHECKMATE:
                 playSoundEffect(gui->sEffect.checkmate);
@@ -1425,7 +1389,7 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                     {mate = loadtexture("assets/wmate.png",renderer);
                     SDL_RenderCopy(renderer,mate,NULL,NULL);
                     SDL_RenderPresent(renderer);
-                    showGameMessage(app->window,"End of game","🏆 CHECKMATE! Black wins!");
+                    showGameMessage(app->window,"End of game","CHECKMATE! Black wins!");
                     SDL_DestroyTexture(mate);
                     }
                 else
@@ -1434,7 +1398,7 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                     SDL_RenderPresent(renderer);
                     if(!mate)
                         printf("ERROR");
-                    showGameMessage(app->window,"End of game","🏆 CHECKMATE! White wins!");
+                    showGameMessage(app->window,"End of game","CHECKMATE! White wins!");
                     SDL_DestroyTexture(mate);
                     }
                 printf("\n CHECKMATE! %s wins!\n", (newGame.currentPlayer == WHITE) ? "BLACK" : "WHITE");
@@ -1446,7 +1410,7 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                 SDL_RenderCopy(renderer,stalemate,NULL,NULL);
                 SDL_RenderPresent(renderer);
                 playSoundEffect(gui->sEffect.stalemate);
-                showGameMessage(app->window,"End of game","🤝 STALEMATE! Game is a draw.");
+                showGameMessage(app->window,"End of game","STALEMATE! Game is a draw.");
                  printf("\n STALEMATE! Game is a draw.\n");
                 app->currentScreen = SCREEN_MENU;
                 SDL_DestroyTexture(stalemate);
@@ -1457,7 +1421,7 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                 SDL_RenderCopy(renderer,fiftymove,NULL,NULL);
                 SDL_RenderPresent(renderer);
                 playSoundEffect(gui->sEffect.draw);
-                showGameMessage(app->window,"End of game","🤝 DRAW by fifty-move rule!");
+                showGameMessage(app->window,"End of game","DRAW by fifty-move rule!");
                  printf("\n DRAW by fifty-move rule!\n");
                 app->currentScreen = SCREEN_MENU;
                 SDL_DestroyTexture(fiftymove);
@@ -1468,7 +1432,7 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                 SDL_RenderCopy(renderer,drawagreement,NULL,NULL);
                 SDL_RenderPresent(renderer);
                 playSoundEffect(gui->sEffect.draw);
-                showGameMessage(app->window,"End of game","🤝 Game ended in a draw."); //TODO this logic
+                showGameMessage(app->window,"End of game","Game ended in a draw."); 
                  printf("\n Game ended in a draw.\n");
                 app->currentScreen = SCREEN_MENU;
                 SDL_DestroyTexture(drawagreement);
@@ -1480,7 +1444,7 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                 SDL_RenderCopy(renderer,insuff,NULL,NULL);
                 SDL_RenderPresent(renderer);
                 playSoundEffect(gui->sEffect.draw);
-                showGameMessage(app->window,"End of game","🤝 Game ended in an Insufficent material position.");
+                showGameMessage(app->window,"End of game","Game ended in an Insufficent material position.");
                 printf("\n   Game ended in an Insufficent material position.\n");
                 app->currentScreen = SCREEN_MENU;
                 SDL_DestroyTexture(insuff);
@@ -1492,7 +1456,7 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                 SDL_RenderCopy(renderer,repti,NULL,NULL);
                 SDL_RenderPresent(renderer);
                 playSoundEffect(gui->sEffect.draw);
-                showGameMessage(app->window,"End of game","🤝 Game ended in a threefold reptition position.");
+                showGameMessage(app->window,"End of game","Game ended in a threefold reptition position.");
                 printf("\n   Game ended in a threefold reptition position.\n");
                 app->currentScreen = SCREEN_MENU;
                 SDL_DestroyTexture(repti);
