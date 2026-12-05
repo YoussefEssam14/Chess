@@ -278,10 +278,6 @@ gamegui *initGameScreenGui(SDL_Renderer *renderer, Game *initialGame)
     g_squareSize = gui->squareSize;
     g_boardOffset = gui->boardOffset;
 
-    //==========================================
-
-
-
     // Load textures with error checking
     gui->background = loadtexture("assets/ourfinalbg.jpg", renderer);
     if (!gui->background) {
@@ -635,11 +631,6 @@ void renderGameScreenGui(SDL_Renderer *renderer, gamegui *gui, Game *game,
 
     //Clear the screen
     SDL_RenderClear(renderer);
-
-    
-
-    // Draw background
-    // if(gui->background) SDL_RenderCopy(renderer, gui->background, NULL, NULL);
 
     SDL_Color c = {255,255,255,255};
     SDL_SetRenderDrawColor(renderer,c.r,c.g,c.b,c.a);
@@ -1261,7 +1252,6 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                 {
                     memcpy(&app->game, &app->gamestack->curGame, sizeof(Game));
                     updateGameGui(gui, &app->game, renderer);
-                    // printBoard(&app->game);
                     printf("Move undone\n");
                 }
                 else printf("Error: Game stack is empty after undo\n");
@@ -1278,7 +1268,6 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                 {
                     memcpy(&app->game, &app->gamestack->curGame, sizeof(Game));
                     updateGameGui(gui, &app->game, renderer);
-                    // printBoard(&app->game);
                     printf("Move redone\n");
                 }
                 else printf("Error: Game stack is empty after redo\n");
@@ -1806,7 +1795,7 @@ void renderHalfMoveClock(int halfMoveClock,TTF_Font *font,SDL_Renderer *renderer
     SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer,sur);
     if(!texture){
         fprintf(stderr, "Texture loading error: %s\n", SDL_GetError());
-        return;  //
+        return;
     }
     SDL_Rect rec = {WINDOW_WIDTH * 0.02 + 15 * g_squareSize / 2 - BUTTON_WIDTH/4,WINDOW_HEIGHT * 0.80,sur->w,sur->h};
     SDL_FreeSurface(sur);

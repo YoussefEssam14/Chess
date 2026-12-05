@@ -19,7 +19,6 @@
 
 // Responsive scaling factors
 #define BOARDOFFSET (WINDOW_WIDTH * 0.04)  // 4% of window width
-//#define SQUARE_SIZE (WINDOW_WIDTH * 0.08)   // 8% of window width (for 8x8 board)
 #define BUTTON_WIDTH (WINDOW_WIDTH * 0.268)  // ~27% of window width
 #define BUTTON_HEIGHT (WINDOW_HEIGHT * 0.09)  // ~9% of window height
 #define BUTTON_SPACING (WINDOW_WIDTH * 0.008)  // 0.8% spacing between buttons

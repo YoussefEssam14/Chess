@@ -149,17 +149,14 @@ void Menu_HandleEvent(mainmenugui *mainMenuGui, SDL_Event *event, App *app)
             
         }
         else if(isButtonClicked(mx, my, mainMenuGui->newgame)) {
-            // printf("New Game clicked\n");
             highlightClickedButton(app->renderer,mainMenuGui->newgame);
 
-            //And later in another place we will load a new game
             Game *newGame = initGame();
             pushGameToApp(app,*newGame);
             free(newGame);
 
         }
         else if(isButtonClicked(mx, my, mainMenuGui->quit)) {
-            // printf("Quit clicked\n");
             highlightClickedButton(app->renderer,mainMenuGui->quit);
             app->running = false;
         }
@@ -167,8 +164,6 @@ void Menu_HandleEvent(mainmenugui *mainMenuGui, SDL_Event *event, App *app)
 }
 void pushGameToApp(App *app , Game game){
 
-    // Clear old stacks and prepare new game
-    // clearStack(&app->gamestack);
     clearStack(&app->redostack);
 
     

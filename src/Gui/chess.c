@@ -19,17 +19,13 @@
 
 int main(int argc, char *argv[])
 {
-    // 
-    // SDL INITIALIZATION
-    // 
+    // SDL initialization
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0) {
         fprintf(stderr, "SDL_Init Error: %s\n", SDL_GetError());
         return 1;
     }
 
-    // 
     // SDL_mixer initialization
-    // 
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 4096) < 0) {
         fprintf(stderr, "SDL_mixer init failed: %s\n", Mix_GetError());
         SDL_Quit();
@@ -37,20 +33,15 @@ int main(int argc, char *argv[])
     }
     Mix_AllocateChannels(16);  
 
-    // // Load background music
-    // 
     // SDL_image initialization
-    // 
     if (!(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG)) {
         fprintf(stderr, "IMG_Init Error: %s\n", IMG_GetError());
         Mix_CloseAudio();
         SDL_Quit();
         return 1;
     }
-    //
-    //SDL ttf initialization
-    //
-    //TTF_Init return zero on sucess -1 on failure
+
+    // SDL_ttf initialization (TTF_Init returns 0 on success, -1 on failure)
     if(TTF_Init()){
         fprintf(stderr,"TTF_Init Error: %s\n",TTF_GetError());
         Mix_CloseAudio();
@@ -59,10 +50,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    
-    // 
-    // Create fullscreen window + renderer
-    // 
+    // Create window and renderer
     App app = {0};
 
     app.window = SDL_CreateWindow("Chess Game",
@@ -100,11 +88,8 @@ int main(int argc, char *argv[])
     app.buttonWidth = (int)(app.windowWidth * 0.268);
     app.buttonHeight = (int)(app.windowHeight * 0.09);
     app.buttonSpacing = (int)(app.windowWidth * 0.008);
-    //=================================================
     
-    // 
     // Initialize GUI and stacks
-    // 
     app.running = true;
     app.currentScreen = SCREEN_MENU;
     app.gamestack = initializeStack();
@@ -115,9 +100,7 @@ int main(int argc, char *argv[])
     mainmenugui    *mainMenuGui   = initMainMenuGui(app.renderer);
     gamegui *gameGui = NULL;
 
-    // 
     // Main game loop
-    // 
     while (app.running)
     {
         GameState prev = app.currentScreen;
@@ -135,8 +118,6 @@ int main(int argc, char *argv[])
                 // Clear renderer to prevent graphics artifacts
                 SDL_SetRenderDrawColor(app.renderer, 0, 0, 0, 255);
                 SDL_RenderClear(app.renderer);
-                //================================================
-
 
                 runMainMenuGui(&app, mainMenuGui);
                 break;
@@ -148,8 +129,7 @@ int main(int argc, char *argv[])
                 // Clear renderer
                 SDL_SetRenderDrawColor(app.renderer, 0, 0, 0, 255);
                 SDL_RenderClear(app.renderer);
-                //===========================
-                
+
                 runGame(&app, gameGui);
                 break;
         }
@@ -162,9 +142,7 @@ int main(int argc, char *argv[])
         }
     }
 
-    // 
-    // CLEANUP
-    // 
+    // Cleanup
     if(mainMenuGui) {
         destroyMainMenuGui(mainMenuGui);
         mainMenuGui = NULL;

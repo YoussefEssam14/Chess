@@ -4,11 +4,6 @@
 #include "GameDefinitions.h"
 #include <stdbool.h>
 
-//A struct for backup   i will use it in simulateMove
-/*
-==================
-*/
-
 void setFlagsFalse(Game *game);
 bool isPathClear(Game *game,Move move);
 bool isValidPawn(Game *game,Piece piece,Move move);

@@ -80,9 +80,6 @@ static bool readString(FILE *fp, char **str)
     return true;
 }
 
-
-//===============================
-
 bool undoMove(Node **gameStack, Node **redoStack)
 {
     // Need at least 2 states to undo (current + previous)
@@ -163,14 +160,13 @@ bool saveGame(FILE *fp, const Game *g, Node *stack)
         if(!writeString(fp, g->moveHistory[hash])) return false;
     }
 
-    // ✅ Count and WRITE stack size BEFORE writing data
     int stackCount = 0;
     Node *temp = stack;
     while(temp) {
         stackCount++;
         temp = temp->nextGame;
     }
-    if (!writeInt(fp, stackCount)) return false;  // ✅ Write count HERE
+    if (!writeInt(fp, stackCount)) return false;
 
     // Save each game in the stack
     Node *current = stack;
@@ -185,7 +181,7 @@ bool saveGame(FILE *fp, const Game *g, Node *stack)
             }
 
         // Save captured pieces
-        for (int j = 0; j < 16; j++) {  // ✅ Use 'j' instead of 'i'
+        for (int j = 0; j < 16; j++) {
             if (!writeEnum(fp, current->curGame.capturedWhitePieces[j].type)) return false;
             if (!writeEnum(fp, current->curGame.capturedWhitePieces[j].color)) return false;
             if (!writeBool(fp, current->curGame.capturedWhitePieces[j].hasMoved)) return false;
@@ -275,7 +271,6 @@ bool loadGame(FILE *fp, Game *g, Node **stack)
         if(!readString(fp, &g->moveHistory[i])) return false;
     }
 
-    // ✅ Read stack count (now in correct position)
     int stackCount;
     if (!readInt(fp, &stackCount)) return false;
     
@@ -297,7 +292,7 @@ bool loadGame(FILE *fp, Game *g, Node **stack)
                 if (!readBool(fp, &p->hasMoved)) return false;
             }
 
-        // Load captured pieces - ✅ Use 'j' to avoid shadowing
+        // Load captured pieces
         for (int j = 0; j < 16; j++) {
             if (!readEnum(fp, (int*)&stackGame.capturedWhitePieces[j].type)) return false;
             if (!readEnum(fp, (int*)&stackGame.capturedWhitePieces[j].color)) return false;

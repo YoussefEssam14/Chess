@@ -144,7 +144,7 @@ bool isDeadPosition(Game *game)
 {
     short int knightW = 0, knightB = 0, bishopW = 0, bishopB = 0;
     short int whiteBishopOnWhiteSquares = 0, whiteBishopOnBlackSquares = 0;
-    short int blackBishopOnWhiteSquares = 0, blackBishopOnBlackSquares = 0;  // ✓ Fixed
+    short int blackBishopOnWhiteSquares = 0, blackBishopOnBlackSquares = 0;
     
     for(int i = 0; i < BOARD_SIZE; i++)
     {
