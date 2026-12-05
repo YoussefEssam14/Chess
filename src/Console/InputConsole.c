@@ -11,11 +11,20 @@
 
 
 #define MAX_INPUT_SIZE 100
+/**
+ * @brief Checks if a character is an ASCII letter or digit.
+ * @param c Character to test.
+ * @return true if alphanumeric, false otherwise.
+ */
 bool isAlpahNumeric(char c)
 {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
 }
 
+/**
+ * @brief Reads a line from stdin, keeping only alphanumeric characters up to MAX_INPUT_SIZE.
+ * @return Newly allocated null-terminated string (caller must free), or NULL on allocation failure.
+ */
 char* readInput(void)
 {
     char *buffer = (char*)malloc(MAX_INPUT_SIZE + 1); // Caller must free it
@@ -36,6 +45,11 @@ char* readInput(void)
     return buffer;
 }
 
+/**
+ * @brief Validates that a move input string matches the 4-character coordinate format (e.g., e2e4).
+ * @param input Null-terminated move input string.
+ * @return true if the format represents valid board coordinates, false otherwise.
+ */
 bool validateInputFormat(char *input)
 {
     if(strlen(input) < 4 || input ==NULL)
@@ -52,6 +66,11 @@ bool validateInputFormat(char *input)
     return true;
 }
 
+/**
+ * @brief Parses a validated 4-character move string into initial and final board Positions.
+ * @param input Null-terminated move input string.
+ * @return Newly allocated array of 2 Position structs (caller must free), or NULL on error.
+ */
 Position* parseMove(char *input)
 {
     if(!input)
@@ -73,6 +92,11 @@ Position* parseMove(char *input)
     return pos; // Caller must free pos
 }
 
+/**
+ * @brief Prompts the user in the console to choose a pawn promotion piece.
+ * @param color Color of the promoted piece.
+ * @return Piece initialized with the chosen PieceType (defaults to QUEEN).
+ */
 Piece getPromotion(Color color)
 {
     printf("Enter Promotion Piece (By default Queen if Input is Invalid)\n");

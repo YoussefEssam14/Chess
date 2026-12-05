@@ -157,7 +157,11 @@ int colorCounter = 0;
 
 Mix_Music *bgMusic;
 bool musicPlaying = false;
-//  helper function to get the file name of the piece type  to load textures
+/**
+ * @brief Maps a PieceType enum to its single-letter asset filename suffix.
+ * @param type The PieceType to map.
+ * @return Single-character string ("p", "k", "q", "b", "r", "n"), or "" if empty.
+ */
 const char* getPieceTypeName(PieceType type)
 {
     switch(type)
@@ -171,7 +175,11 @@ const char* getPieceTypeName(PieceType type)
         default:     return "";
     }
 }
-//Updated one
+/**
+ * @brief Builds the full asset file path for a piece using the active piece theme.
+ * @param piece The Piece whose texture path is needed.
+ * @param outputBuffer Destination character buffer for the formatted path.
+ */
 void get_piece_path(Piece piece, char *outputBuffer) {
     // We use currentPieces as the base directory
     snprintf(outputBuffer, 100, 
@@ -182,7 +190,12 @@ void get_piece_path(Piece piece, char *outputBuffer) {
     );
 }
 
-//Draw a pieces counter for captured pieces
+/**
+ * @brief Counts captured pieces grouped by PieceType.
+ * @param capturedPieces Array of 16 captured Piece slots.
+ * @param counts Output array of 6 integers indexed by [PAWN..KING].
+ * @return Total number of captured pieces counted.
+ */
 int countPiecesByType(Piece capturedPieces[16], int counts[6])
 {
     // Initialize counts
@@ -214,6 +227,11 @@ int countPiecesByType(Piece capturedPieces[16], int counts[6])
     
     return total;
 }
+/**
+ * @brief Computes total standard material points from piece type counts.
+ * @param counts Array of 6 piece counts [Pawn, Knight, Bishop, Rook, Queen, King].
+ * @return Total material value in points.
+ */
 int calculateMaterialValue(int counts[6])
 {
     // Standard chess piece values
@@ -227,7 +245,12 @@ int calculateMaterialValue(int counts[6])
     return total;
 }
 
-//  INIT GUI  --> grid , pieces , capturedpieces and buttons and has the feature of check valid textures
+/**
+ * @brief Initializes the game screen GUI, loading textures, fonts, sound effects, music, and piece sprites.
+ * @param renderer Active SDL_Renderer pointer.
+ * @param initialGame Pointer to the initial Game state.
+ * @return Pointer to the allocated gamegui struct, or NULL on failure.
+ */
 gamegui *initGameScreenGui(SDL_Renderer *renderer, Game *initialGame)
 {
     //Initalize square colors
@@ -555,7 +578,10 @@ gamegui *initGameScreenGui(SDL_Renderer *renderer, Game *initialGame)
     return gui;
 }
 
-//  DESTROY GUI 
+/**
+ * @brief Releases all textures, fonts, audio chunks, music, and memory owned by a gamegui struct.
+ * @param gui Pointer to the gamegui struct to destroy.
+ */
 void destroyGameScreenGui(gamegui *gui)
 {
     if(!gui) return;
@@ -621,7 +647,16 @@ void destroyGameScreenGui(gamegui *gui)
     gui = NULL;
 }
 
-//  RENDER 
+/**
+ * @brief Renders the chess board, highlights, pieces, labels, move history, captured material, and buttons.
+ * @param renderer Active SDL_Renderer pointer.
+ * @param gui Pointer to the gamegui struct.
+ * @param game Pointer to the current Game state.
+ * @param dragging Whether a piece is currently being dragged.
+ * @param dragTexture Texture of the dragged piece (if dragging).
+ * @param dragRect Current screen rectangle of the dragged piece.
+ * @param draggedInitialPosition Starting board Position of the dragged piece.
+ */
 void renderGameScreenGui(SDL_Renderer *renderer, gamegui *gui, Game *game,
                          bool dragging, SDL_Texture *dragTexture, SDL_Rect dragRect,Position draggedInitialPosition)
 {
@@ -1009,7 +1044,17 @@ if (startIndex > 0) {
 }
 
 
-//  HANDLE EVENTS // The most important part it almost do every thing in the game loop
+/**
+ * @brief Handles keyboard, button click, and piece drag-and-drop events on the game screen.
+ * @param gui Pointer to the gamegui struct.
+ * @param event Pointer to the SDL_Event to process.
+ * @param app Pointer to the global App state.
+ * @param dragging Pointer to the active drag-state flag.
+ * @param dragRect Pointer to the dragged piece's SDL_Rect.
+ * @param draggedPiece Pointer to the starting Position of the dragged piece.
+ * @param renderer Active SDL_Renderer pointer.
+ * @return true if an action was handled, false otherwise.
+ */
 bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
                             bool *dragging, SDL_Rect *dragRect, Position *draggedPiece, SDL_Renderer *renderer)
 {
@@ -1477,7 +1522,11 @@ bool gameScreenHandleEvents(gamegui *gui, SDL_Event *event, App *app,
 }
 
 
-//  RUN GAME LOOP 
+/**
+ * @brief Runs the game screen render and event loop while currentScreen is SCREEN_GAME.
+ * @param app Pointer to the global App state.
+ * @param gui Pointer to the initialized gamegui struct.
+ */
 void runGame(App *app, gamegui *gui)
 {
     if(!app || !gui) return;
@@ -1506,6 +1555,12 @@ void runGame(App *app, gamegui *gui)
     }
 }
 
+/**
+ * @brief Synchronizes board piece textures, captured pieces, turn indicator, and check highlight with Game state.
+ * @param gui Pointer to the gamegui struct to update.
+ * @param game Pointer to the current Game state.
+ * @param renderer Active SDL_Renderer pointer.
+ */
 void updateGameGui(gamegui *gui, Game *game, SDL_Renderer *renderer)
 {
     if (!gui || !game || !renderer) return;
@@ -1618,7 +1673,11 @@ void updateGameGui(gamegui *gui, Game *game, SDL_Renderer *renderer)
 
 }
 
-// Dialog Helpers
+/**
+ * @brief Displays a modal SDL dialog for selecting a pawn promotion piece.
+ * @param window Parent SDL_Window pointer.
+ * @return Selected PieceType enum value (defaults to QUEEN).
+ */
 int getPromotionDialog(SDL_Window *window)
 {
     const SDL_MessageBoxButtonData buttons[] = {
@@ -1654,6 +1713,11 @@ int getPromotionDialog(SDL_Window *window)
     return buttonid;  // 5=Queen, 4=Rook, 3=Bishop, 2=Knight and default is Queen
 
 }
+/**
+ * @brief Displays a confirmation dialog asking whether to accept a draw agreement.
+ * @param window Parent SDL_Window pointer.
+ * @return true if Yes is selected, false otherwise.
+ */
 bool offerDrawDialog(SDL_Window *window)
 {
     //Default will be no
@@ -1688,11 +1752,22 @@ bool offerDrawDialog(SDL_Window *window)
     return buttonId;
 
 }
+/**
+ * @brief Clears the last-move square highlight rectangles.
+ * @param gui Pointer to the gamegui struct.
+ */
 void clearHighlight(gamegui *gui)
 {
     gui->fromMovingRect.x = -1;
     gui->toMovingRect.x = -1;
 }
+/**
+ * @brief Highlights all legal destination squares for the dragged piece in green.
+ * @param game Pointer to the current Game state.
+ * @param from Starting board Position of the dragged piece.
+ * @param renderer Active SDL_Renderer pointer.
+ * @param point Optional indicator texture drawn over each valid destination square.
+ */
 void highlightValidMoves(Game *game,Position from,SDL_Renderer *renderer,SDL_Texture *point)
 {
     
@@ -1718,6 +1793,12 @@ void highlightValidMoves(Game *game,Position from,SDL_Renderer *renderer,SDL_Tex
     }
 
 }
+/**
+ * @brief Updates the on-screen last-move notation texture from the given Move.
+ * @param gui Pointer to the gamegui struct.
+ * @param renderer Active SDL_Renderer pointer.
+ * @param move The Move just executed.
+ */
 void updateLastMoveTexture(gamegui *gui, SDL_Renderer *renderer, Move move)
 {
     if (!gui || !gui->moveFont) {
@@ -1781,6 +1862,12 @@ void updateLastMoveTexture(gamegui *gui, SDL_Renderer *renderer, Move move)
     SDL_FreeSurface(sur);
     // Font is managed by gui structure and destroyed in destroyGameScreenGui()
 }
+/**
+ * @brief Renders the half-move clock counter onto the game screen.
+ * @param halfMoveClock Current half-move clock value.
+ * @param font Loaded TTF_Font pointer.
+ * @param renderer Active SDL_Renderer pointer.
+ */
 void renderHalfMoveClock(int halfMoveClock,TTF_Font *font,SDL_Renderer *renderer){
     
     char text[50];

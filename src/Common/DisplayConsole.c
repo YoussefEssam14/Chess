@@ -9,6 +9,9 @@
 #include <time.h>
 #include <ctype.h>
 
+/**
+ * @brief Displays the main menu options in the console.
+ */
 void displayMainMenu(void)
 {
 
@@ -24,6 +27,10 @@ void displayMainMenu(void)
     printf("||=============================================================||\n");
     printf("Enter your selection (1,2,3): \n");
 }
+/**
+ * @brief Prints the captured white and black pieces to the console.
+ * @param game Pointer to the current Game state.
+ */
 void printCapturedPieces(Game *game)
 {
     short capturedWhite = findFirstEmptyCapturedSlot(game->capturedWhitePieces);
@@ -60,7 +67,10 @@ void printCapturedPieces(Game *game)
     printf("\n");
 }
 
-//  Game Status 
+/**
+ * @brief Prints the current game status, turn, hash, half-move clock, and captured pieces.
+ * @param game Pointer to the current Game state.
+ */
 void printGameState(Game *game)
 {
     printf("Game current hash is %" PRIu64 "\n",game->currentHash);
@@ -83,7 +93,10 @@ void printGameState(Game *game)
     printCapturedPieces(game);
 }
 
-//  Board 
+/**
+ * @brief Prints the 8x8 chess board with algebraic coordinates to the console.
+ * @param game Pointer to the current Game state.
+ */
 void printBoard(Game *game)
 {
 
@@ -131,7 +144,9 @@ void printBoard(Game *game)
     printf("\n");
 }
 
-// ------------------ Utility ------------------
+/**
+ * @brief Clears the terminal screen using the platform-specific command.
+ */
 void clearScreen() {
     #ifdef _WIN32
         system("cls");
@@ -140,11 +155,17 @@ void clearScreen() {
     #endif
 }
 
+/**
+ * @brief Pauses console execution until the user presses Enter.
+ */
 void pause(void) {
     printf( "Press Enter to Continue...");
     fflush(stdout);
     getchar();
 }
+/**
+ * @brief Displays the welcome banner and instructions at program startup.
+ */
 void displayWelcome(void) {
 
 
@@ -165,6 +186,9 @@ void displayWelcome(void) {
     printf("Type 'help' for instructions or make your first move.\n");
 }
 
+/**
+ * @brief Prints console commands and special move instructions.
+ */
 void displayHelp(void) {
     printf("\n");
     printf("||===========================================================||\n");

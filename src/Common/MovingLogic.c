@@ -21,8 +21,13 @@
 
 
 
-//Check if piece can move to pos only geometrically we use it in the functino isSquareAttacked which is used to determine check
-
+/**
+ * @brief Checks if a piece can geometrically reach a target square (ignoring king safety).
+ * @param game Pointer to the current Game state.
+ * @param piece The moving Piece.
+ * @param move The Move describing initial and final positions.
+ * @return true if the piece can reach the target square, false otherwise.
+ */
 bool canPieceMoveTo(Game *game, Piece piece, Move move)
 {
     short int rowDirection = move.final.x - move.initial.x;
@@ -100,11 +105,21 @@ bool canPieceMoveTo(Game *game, Piece piece, Move move)
             return false;
     }
 }
-//Find the count of captured pieces to push to capturedPieces Arrays
+/**
+ * @brief Finds the index of the first empty slot in a captured pieces array.
+ * @param arr Array of 16 captured Piece slots.
+ * @return Index of the first empty slot, or -1 if the array is full.
+ */
 int findFirstEmptyCapturedSlot(Piece arr[]) {
     for (int i = 0; i < 16; ++i) if (arr[i].type == EMPTY) return i;
     return -1; // Full
 }
+/**
+ * @brief Simulates a move on a copy of the game state to check if it leaves the player's king in check.
+ * @param game Copy of the current Game state.
+ * @param move The Move to simulate.
+ * @return true if the moving player's king is in check after the move, false otherwise.
+ */
 bool simulateMoveAndShowIfInCheck(Game game, Move move)
 {
 
@@ -115,8 +130,12 @@ bool simulateMoveAndShowIfInCheck(Game game, Move move)
     bool kingInCheck = inCheck(&game);
     return kingInCheck;
 }
-/* Check whether every square between initial (exclusive) and final (exclusive)
-   is empty. Works for straight and diagonal directions. */
+/**
+ * @brief Checks whether all squares strictly between initial and final positions are empty.
+ * @param game Pointer to the current Game state.
+ * @param move The Move specifying initial and final squares.
+ * @return true if the path is clear, false if obstructed.
+ */
 bool isPathClear(Game *game, Move move)
 {
     if (move.initial.x == move.final.x && move.initial.y == move.final.y)
@@ -144,9 +163,13 @@ bool isPathClear(Game *game, Move move)
     return true; // Path is clear
 }
 
-//Check if it's valid pawn movement
-//It check single step , double step and enpassant capture and diagonal capture
-//Pawn promotion is just the same as single step
+/**
+ * @brief Validates pawn movement rules (single step, double step, capture, and en passant).
+ * @param game Pointer to the current Game state.
+ * @param piece The pawn Piece being moved.
+ * @param move The Move to validate.
+ * @return true if the pawn move is geometrically legal, false otherwise.
+ */
 bool isValidPawn(Game *game, Piece piece, Move move)
 {
     short int dir = piece.color == WHITE ? -1 : +1;
@@ -190,6 +213,13 @@ bool isValidPawn(Game *game, Piece piece, Move move)
     return false;
 }
 
+/**
+ * @brief Validates rook movement along straight ranks or files with a clear path.
+ * @param game Pointer to the current Game state.
+ * @param piece The rook Piece being moved.
+ * @param move The Move to validate.
+ * @return true if the rook move is geometrically legal, false otherwise.
+ */
 bool isValidRook(Game *game, Piece piece, Move move)
 {
     short int rowDirection = move.final.x - move.initial.x;
@@ -209,6 +239,13 @@ bool isValidRook(Game *game, Piece piece, Move move)
     return false;
 }
 
+/**
+ * @brief Validates diagonal bishop movement with a clear path.
+ * @param game Pointer to the current Game state.
+ * @param piece The bishop Piece being moved.
+ * @param move The Move to validate.
+ * @return true if the bishop move is geometrically legal, false otherwise.
+ */
 bool isValidBishop(Game *game, Piece piece, Move move)
 {
     short int rowDirection = move.final.x - move.initial.x;
@@ -228,6 +265,13 @@ bool isValidBishop(Game *game, Piece piece, Move move)
     return false;
 }
 
+/**
+ * @brief Validates L-shaped knight movement.
+ * @param game Pointer to the current Game state.
+ * @param piece The knight Piece being moved.
+ * @param move The Move to validate.
+ * @return true if the knight move is geometrically legal, false otherwise.
+ */
 bool isValidKnight(Game *game, Piece piece, Move move)
 {
     short int rowDirection = move.final.x - move.initial.x;
@@ -248,11 +292,25 @@ bool isValidKnight(Game *game, Piece piece, Move move)
     return false;
 }
 
+/**
+ * @brief Validates queen movement by combining rook and bishop rules.
+ * @param game Pointer to the current Game state.
+ * @param piece The queen Piece being moved.
+ * @param move The Move to validate.
+ * @return true if the queen move is geometrically legal, false otherwise.
+ */
 bool isValidQueen(Game *game, Piece piece, Move move)
 {
     return (isValidBishop(game, piece, move) || isValidRook(game, piece, move));
 }
 
+/**
+ * @brief Validates kingside or queenside castling conditions.
+ * @param game Pointer to the current Game state.
+ * @param piece The king Piece attempting to castle.
+ * @param move The Move to validate.
+ * @return true if castling is legal, false otherwise.
+ */
 bool isValidCastling(Game *game, Piece piece, Move move)
 {
     if (inCheck(game))
@@ -294,6 +352,13 @@ bool isValidCastling(Game *game, Piece piece, Move move)
     return true;
 }
 
+/**
+ * @brief Validates king movement (one square in any direction or castling).
+ * @param game Pointer to the current Game state.
+ * @param piece The king Piece being moved.
+ * @param move The Move to validate.
+ * @return true if the king move is geometrically legal, false otherwise.
+ */
 bool isValidKing(Game *game, Piece piece, Move move)
 {
     if (move.initial.x == move.final.x && move.initial.y == move.final.y)
@@ -316,8 +381,12 @@ bool isValidKing(Game *game, Piece piece, Move move)
     return false;
 }
 
-/* Returns true if 'pos' is attacked by the opponent of currentPlayer. */
-/*  It ignores king safety for the moved piece*/
+/**
+ * @brief Checks if a board square is attacked by any piece of the opponent.
+ * @param game Pointer to the current Game state.
+ * @param pos The Position to check.
+ * @return true if the square is under attack, false otherwise.
+ */
 bool isSquareAttacked(Game *game, Position pos)
 {
     //Enemy color is the opposite of current turn player
@@ -345,8 +414,13 @@ bool isSquareAttacked(Game *game, Position pos)
 
     return false;
 }
-// piece-specific movement rules from square to another (does NOT check king safety)
-// Only Large switch replacement
+/**
+ * @brief Dispatches piece-specific movement validation without checking king safety.
+ * @param game Pointer to the current Game state.
+ * @param piece The Piece being moved.
+ * @param move The Move to validate.
+ * @return true if the move follows the piece's movement rules, false otherwise.
+ */
 bool isLegalMove(Game *game, Piece piece, Move move)
 {
     switch (piece.type)
@@ -360,10 +434,12 @@ bool isLegalMove(Game *game, Piece piece, Move move)
         default:     return false;
     }
 }
-//The last step before make move
-//So it can be used in simulate moves or applying moves
-//But we shouldn't use it in simulate move as it will lead to infinite recursion
-//So in simulate moves we manually apply move --> check if king isInCheck ---> redo the move and game state
+/**
+ * @brief Fully validates a move including bounds, turn ownership, piece rules, and king safety.
+ * @param game Pointer to the current Game state.
+ * @param move The Move to validate.
+ * @return true if the move is completely legal, false otherwise.
+ */
 bool isValidMove(Game *game, Move move)
 {
     // Boundaries
@@ -400,9 +476,11 @@ bool isValidMove(Game *game, Move move)
 
     return true;
 }
-// This function doesn't check if the movid valid or no
-// It just apply the move
-// So isValidMove should call and if returns true we apply the move
+/**
+ * @brief Applies a validated move to the game state, updating board, flags, turn, and hashes.
+ * @param game Pointer to the Game state to update.
+ * @param move Pointer to the Move struct (moveType and capturedPiece are updated).
+ */
 void applyMove(Game *game, Move *move)
 {
     // As only one of the special moves can happen
@@ -556,6 +634,10 @@ void applyMove(Game *game, Move *move)
 
 
 }
+/**
+ * @brief Resets transient per-turn special move flags in the Game state.
+ * @param game Pointer to the Game state to reset.
+ */
 void setFlagsFalse(Game *game)
 {
     game->currentFlag.pawnPromotionMade = false;

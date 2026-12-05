@@ -6,6 +6,11 @@
 #include "../../include/GuiHelpers.h"
 #include "../../include/DisplayConsole.h"
 #include <stdlib.h>
+/**
+ * @brief Allocates and initializes the main menu GUI textures and button rectangles.
+ * @param renderer Active SDL_Renderer pointer.
+ * @return Pointer to the newly allocated mainmenugui struct.
+ */
 mainmenugui *initMainMenuGui(SDL_Renderer *renderer)
 {
     //Caller must free it after moving to another screen
@@ -32,6 +37,11 @@ mainmenugui *initMainMenuGui(SDL_Renderer *renderer)
     return gui; //CallerMustFree it
 
 }
+/**
+ * @brief Renders the main menu background and action buttons.
+ * @param renderer Active SDL_Renderer pointer.
+ * @param gui Pointer to the initialized mainmenugui struct.
+ */
 void renderMainMenu(SDL_Renderer *renderer,mainmenugui *gui)
 {
     //Clear any screens before this screen
@@ -54,6 +64,10 @@ void renderMainMenu(SDL_Renderer *renderer,mainmenugui *gui)
     
 }
 
+/**
+ * @brief Frees all SDL textures and memory allocated for the main menu GUI.
+ * @param mainMenuGui Pointer to the mainmenugui struct to destroy.
+ */
 void destroyMainMenuGui(mainmenugui *mainMenuGui)
 {
 
@@ -71,6 +85,12 @@ void destroyMainMenuGui(mainmenugui *mainMenuGui)
         free(mainMenuGui);
     mainMenuGui = NULL; //set it to null to avoid double free problems
 }
+/**
+ * @brief Processes SDL events for the main menu (New Game, Load Game, Quit).
+ * @param mainMenuGui Pointer to the mainmenugui struct.
+ * @param event Pointer to the SDL_Event to handle.
+ * @param app Pointer to the global App state.
+ */
 void Menu_HandleEvent(mainmenugui *mainMenuGui, SDL_Event *event, App *app)
 {
 
@@ -162,6 +182,11 @@ void Menu_HandleEvent(mainmenugui *mainMenuGui, SDL_Event *event, App *app)
         }
     }
 }
+/**
+ * @brief Pushes a Game state onto the app's game stack and switches to the game screen.
+ * @param app Pointer to the global App state.
+ * @param game The Game state to activate.
+ */
 void pushGameToApp(App *app , Game game){
 
     clearStack(&app->redostack);
@@ -182,6 +207,11 @@ void pushGameToApp(App *app , Game game){
 
 }
 
+/**
+ * @brief Runs the main menu event and render loop while currentScreen is SCREEN_MENU.
+ * @param app Pointer to the global App state.
+ * @param gui Pointer to the initialized mainmenugui struct.
+ */
 void runMainMenuGui(App *app, mainmenugui *gui)
 {
     if (!app) {

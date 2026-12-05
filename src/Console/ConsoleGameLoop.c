@@ -19,6 +19,10 @@ void playGame(Game *game, Node **gameStack, Node **redoStack);
 bool processMoveInput(Game *game, char *input, Node **gameStack, Node **redoStack);
 void handleGameEnd(Game *game);
 
+/**
+ * @brief Entry point for the console chess application.
+ * @return Exit status code (0 on normal termination).
+ */
 int main(void)
 {
     displayWelcome();
@@ -30,7 +34,7 @@ int main(void)
 }
 
 /**
- * Main menu handler
+ * @brief Runs the console main menu loop for starting, loading, or quitting a game.
  */
 void runMainMenu(void)
 {
@@ -142,7 +146,10 @@ void runMainMenu(void)
 }
 
 /**
- * Main game loop
+ * @brief Runs the interactive console chess game loop until the game ends or the user quits.
+ * @param game Pointer to the active Game state.
+ * @param gameStack Double pointer to the undo history stack.
+ * @param redoStack Double pointer to the redo history stack.
  */
 void playGame(Game *game, Node **gameStack, Node **redoStack)
 {
@@ -382,7 +389,12 @@ void playGame(Game *game, Node **gameStack, Node **redoStack)
 }
 
 /**
- * Process move input and execute if valid
+ * @brief Validates, parses, and executes a player's algebraic move input in console mode.
+ * @param game Pointer to the active Game state.
+ * @param input Null-terminated move string entered by the user.
+ * @param gameStack Double pointer to the undo history stack.
+ * @param redoStack Double pointer to the redo history stack.
+ * @return true if the move was valid and applied, false otherwise.
  */
 bool processMoveInput(Game *game, char *input, Node **gameStack, Node **redoStack)
 {
@@ -465,7 +477,8 @@ bool processMoveInput(Game *game, char *input, Node **gameStack, Node **redoStac
 }
 
 /**
- * Handle game ending conditions
+ * @brief Displays the game-over banner and optionally saves the finished game.
+ * @param game Pointer to the finished Game state.
  */
 void handleGameEnd(Game *game)
 {

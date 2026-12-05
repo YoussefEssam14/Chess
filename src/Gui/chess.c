@@ -17,6 +17,12 @@
 
 
 
+/**
+ * @brief Entry point for the SDL2 GUI chess application; initializes SDL subsystems and runs the screen loop.
+ * @param argc Argument count (unused).
+ * @param argv Argument vector (unused).
+ * @return Exit status code (0 on clean exit, 1 on initialization failure).
+ */
 int main(int argc, char *argv[])
 {
     // SDL initialization

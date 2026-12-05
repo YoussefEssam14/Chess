@@ -8,7 +8,12 @@
 extern int g_squareSize;
 extern int g_boardOffset;
 
-// Helper to get current window dimensions for resize support
+/**
+ * @brief Retrieves the current window width and height from the SDL renderer's window.
+ * @param renderer Active SDL_Renderer pointer.
+ * @param width Output pointer for window width.
+ * @param height Output pointer for window height.
+ */
 void getWindowDimensions(SDL_Renderer *renderer, int *width, int *height) {
     SDL_Window *window = SDL_RenderGetWindow(renderer);
     if (window) {
@@ -16,16 +21,28 @@ void getWindowDimensions(SDL_Renderer *renderer, int *width, int *height) {
     }
 }
 
-// Helper to get current square size
+/**
+ * @brief Returns the current cached board square size in pixels.
+ * @return Square size in pixels.
+ */
 int getSquareSize() {
     return g_squareSize;
 }
 
-// Helper to get current board offset
+/**
+ * @brief Returns the current cached board offset from the window edge in pixels.
+ * @return Board offset in pixels.
+ */
 int getBoardOffset() {
     return g_boardOffset;
 }
 
+/**
+ * @brief Loads an image file into an alpha-blended SDL_Texture.
+ * @param file Path to the image file.
+ * @param renderer Target SDL_Renderer pointer.
+ * @return Newly created SDL_Texture pointer, or NULL on failure.
+ */
 SDL_Texture *loadtexture(const char *file, SDL_Renderer *renderer)
 {
     SDL_Surface *surface = IMG_Load(file);
@@ -47,6 +64,13 @@ SDL_Texture *loadtexture(const char *file, SDL_Renderer *renderer)
     
     return texture;
 }
+/**
+ * @brief Checks whether a mouse coordinate lies within a button's bounding rectangle.
+ * @param mx Mouse x-coordinate.
+ * @param my Mouse y-coordinate.
+ * @param b Button struct containing the target SDL_Rect.
+ * @return true if the point is inside the button rectangle, false otherwise.
+ */
 bool isButtonClicked(int mx,int my,Button b)
 {
     if(mx >= b.rect.x && mx <= b.rect.x + b.rect.w &&
@@ -55,6 +79,11 @@ bool isButtonClicked(int mx,int my,Button b)
               
     return false;   
 }
+/**
+ * @brief Displays a confirmation message box asking if the user wants to quit.
+ * @param window Parent SDL_Window pointer.
+ * @return 1 if Yes, 2 if No.
+ */
 int showExitConfirm(SDL_Window *window)
 {
     const SDL_MessageBoxButtonData buttons[] = {
@@ -76,6 +105,12 @@ int showExitConfirm(SDL_Window *window)
     SDL_ShowMessageBox(&data, &id);
     return id; // 1 = yes, 2 = no
 }
+/**
+ * @brief Displays a modal dialog allowing the user to pick one of 8 save/load slots.
+ * @param window Parent SDL_Window pointer.
+ * @param text Title text for the message box.
+ * @return Selected slot number (1-8), or 0 if cancelled.
+ */
 int showSaveSlotDialog(SDL_Window *window,char *text)
 {
     const SDL_MessageBoxButtonData buttons[] = {
@@ -104,6 +139,12 @@ int showSaveSlotDialog(SDL_Window *window,char *text)
     return buttonid; // 1-8 or 0 if closed
 }
 
+/**
+ * @brief Displays a warning message dialog with an OK button.
+ * @param window Parent SDL_Window pointer.
+ * @param title Dialog window title.
+ * @param message Dialog body text.
+ */
 void showMessageDialog(SDL_Window *window, const char *title, const char *message)
 {
     const SDL_MessageBoxButtonData buttons[] = {
@@ -124,6 +165,12 @@ void showMessageDialog(SDL_Window *window, const char *title, const char *messag
     SDL_ShowMessageBox(&data, &buttonid);
 }
 
+/**
+ * @brief Displays an informational message box attached to the parent window.
+ * @param window Parent SDL_Window pointer.
+ * @param title Message box title.
+ * @param message Message box body text.
+ */
 void showGameMessage(SDL_Window *window, const char *title, const char *message)
 {
     // Display a simple message box attached to the existing window
@@ -135,7 +182,11 @@ void showGameMessage(SDL_Window *window, const char *title, const char *message)
     );
 }
 
-//Highlight clicked button
+/**
+ * @brief Briefly highlights a clicked button with a translucent cyan overlay.
+ * @param renderer Active SDL_Renderer pointer.
+ * @param cButton Button whose rectangle should be highlighted.
+ */
 void highlightClickedButton(SDL_Renderer *renderer,Button cButton)
 {
     SDL_Color c = (SDL_Color){.r = 50 , .g = 245 , .b = 245 , .a = 255 *0.50};
@@ -146,6 +197,10 @@ void highlightClickedButton(SDL_Renderer *renderer,Button cButton)
     SDL_Delay(150); //To show the effect
 
 }
+/**
+ * @brief Plays a loaded SDL_mixer sound chunk once on the first free channel.
+ * @param sEffect Pointer to the Mix_Chunk sound effect.
+ */
 void playSoundEffect(Mix_Chunk *sEffect)
 {
     if (sEffect == NULL) {

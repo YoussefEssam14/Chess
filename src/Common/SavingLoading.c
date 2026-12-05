@@ -12,36 +12,90 @@
 #define MAGIC_SIZE 14
 #define SAVE_VERSION 1
 
+/**
+ * @brief Writes a 32-bit integer to a binary file stream.
+ * @param fp Output file pointer.
+ * @param v Integer value to write.
+ * @return true on success, false on write error.
+ */
 static bool writeInt(FILE *fp, int v) {
     return fwrite(&v, sizeof(int), 1, fp) == 1;
 }
 
+/**
+ * @brief Writes a boolean value to a binary file stream.
+ * @param fp Output file pointer.
+ * @param v Boolean value to write.
+ * @return true on success, false on write error.
+ */
 static bool writeBool(FILE *fp, bool v) {
     return fwrite(&v, sizeof(bool), 1, fp) == 1;
 }
 
+/**
+ * @brief Writes an enum value (stored as int) to a binary file stream.
+ * @param fp Output file pointer.
+ * @param v Enum integer value to write.
+ * @return true on success, false on write error.
+ */
 static bool writeEnum(FILE *fp, int v) { // enums stored as 4 bytes
     return fwrite(&v, sizeof(int), 1, fp) == 1;
 }
+/**
+ * @brief Writes a 64-bit unsigned integer to a binary file stream.
+ * @param fp Output file pointer.
+ * @param v uint64_t value to write.
+ * @return true on success, false on write error.
+ */
 static bool writeU64(FILE *fp,uint64_t v){
     return fwrite(&v, sizeof(uint64_t), 1, fp) == 1;
 }
 
+/**
+ * @brief Reads a 32-bit integer from a binary file stream.
+ * @param fp Input file pointer.
+ * @param v Output pointer for the read integer.
+ * @return true on success, false on read error.
+ */
 static bool readInt(FILE *fp, int *v) {
     return fread(v, sizeof(int), 1, fp) == 1;
 }
 
+/**
+ * @brief Reads a boolean value from a binary file stream.
+ * @param fp Input file pointer.
+ * @param v Output pointer for the read boolean.
+ * @return true on success, false on read error.
+ */
 static bool readBool(FILE *fp, bool *v) {
     return fread(v, sizeof(bool), 1, fp) == 1;
 }
 
+/**
+ * @brief Reads an enum value (stored as int) from a binary file stream.
+ * @param fp Input file pointer.
+ * @param v Output pointer for the read enum integer.
+ * @return true on success, false on read error.
+ */
 static bool readEnum(FILE *fp, int *v) {
     return fread(v, sizeof(int), 1, fp) == 1;
 }
+/**
+ * @brief Reads a 64-bit unsigned integer from a binary file stream.
+ * @param fp Input file pointer.
+ * @param v Output pointer for the read uint64_t value.
+ * @return true on success, false on read error.
+ */
 static bool readU64(FILE *fp,uint64_t *v){
     return fread(v, sizeof(uint64_t), 1, fp) == 1;
 }
 
+/**
+ * @brief Writes a length-prefixed string to a binary file stream.
+ * @param fp Output file pointer.
+ * @param str Null-terminated string to write (may be NULL).
+ * @return true on success, false on write error.
+ */
 static bool writeString(FILE *fp, char *str)
 {
     uint64_t len = str ? strlen(str) : 0;
@@ -56,6 +110,12 @@ static bool writeString(FILE *fp, char *str)
 
     return true;
 }
+/**
+ * @brief Reads a length-prefixed string from a binary file stream and allocates memory for it.
+ * @param fp Input file pointer.
+ * @param str Output pointer receiving the newly allocated null-terminated string.
+ * @return true on success, false on read or allocation failure.
+ */
 static bool readString(FILE *fp, char **str)
 {
     uint64_t len;
@@ -80,6 +140,12 @@ static bool readString(FILE *fp, char **str)
     return true;
 }
 
+/**
+ * @brief Undoes the last move by moving the top state from gameStack to redoStack.
+ * @param gameStack Double pointer to the game history stack.
+ * @param redoStack Double pointer to the redo stack.
+ * @return true if a move was undone, false if fewer than two states exist.
+ */
 bool undoMove(Node **gameStack, Node **redoStack)
 {
     // Need at least 2 states to undo (current + previous)
@@ -92,6 +158,12 @@ bool undoMove(Node **gameStack, Node **redoStack)
     return true;
 }
 
+/**
+ * @brief Redoes a previously undone move by moving a state from redoStack to gameStack.
+ * @param gameStack Double pointer to the game history stack.
+ * @param redoStack Double pointer to the redo stack.
+ * @return true if a move was redone, false if redoStack is empty.
+ */
 bool redoMove(Node **gameStack, Node **redoStack)
 {
     if (isEmptyStack(*redoStack))
@@ -103,6 +175,13 @@ bool redoMove(Node **gameStack, Node **redoStack)
     
     return true;
 }
+/**
+ * @brief Serializes the current Game state and undo stack to a binary file.
+ * @param fp Output file pointer opened in binary write mode.
+ * @param g Pointer to the Game state to save.
+ * @param stack Pointer to the head of the undo history stack (may be NULL).
+ * @return true if the save succeeded, false otherwise.
+ */
 bool saveGame(FILE *fp, const Game *g, Node *stack)
 {
     if (!fp || !g) return false;
@@ -217,6 +296,13 @@ bool saveGame(FILE *fp, const Game *g, Node *stack)
     return true;
 }
 
+/**
+ * @brief Loads a Game state and undo stack from a binary save file.
+ * @param fp Input file pointer opened in binary read mode.
+ * @param g Pointer to the Game struct to populate.
+ * @param stack Double pointer to the undo history stack to populate.
+ * @return true if the file header, version, and data loaded successfully, false otherwise.
+ */
 bool loadGame(FILE *fp, Game *g, Node **stack)
 {
     if (!fp || !g) return false;

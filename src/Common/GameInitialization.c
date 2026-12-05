@@ -10,6 +10,10 @@
 static ZobristTables globalZobrist;
 static bool zobristInitialized = false;
 
+/**
+ * @brief Generates a pseudo-random 64-bit integer using xorshift64.
+ * @return A 64-bit unsigned integer.
+ */
 uint64_t random64(void) {
     static uint64_t x = 123456789;
     x ^= x << 13;
@@ -18,7 +22,9 @@ uint64_t random64(void) {
     return x;
 }
 
-// Initialize zobrist tables ONCE
+/**
+ * @brief Initializes the global Zobrist hashing tables once.
+ */
 void initZobristTables(void) {
     if (zobristInitialized) {
         return; // Already done
@@ -47,7 +53,11 @@ void initZobristTables(void) {
     zobristInitialized = true;
 }
 
-// Helper to get piece mapping 
+/**
+ * @brief Maps a non-empty piece to its Zobrist table index (0-11).
+ * @param p The Piece to map.
+ * @return Index 0-11 for valid pieces, or -1 if empty/none.
+ */
 int getPieceIndex(Piece p) {
     if (p.color == NONE || p.type == EMPTY) {
         return -1;
@@ -57,6 +67,11 @@ int getPieceIndex(Piece p) {
     return base + colorOffset;
 }
 
+/**
+ * @brief Computes the 64-bit Zobrist hash for a given Game position.
+ * @param game The Game state by value.
+ * @return The computed 64-bit Zobrist position hash.
+ */
 uint64_t computePositionHash(Game game) {
     if (!zobristInitialized) {
         initZobristTables();
@@ -133,6 +148,10 @@ uint64_t computePositionHash(Game game) {
     return hash;
 }
 
+/**
+ * @brief Allocates and initializes a new Game state with standard starting piece placement.
+ * @return Pointer to the newly allocated Game struct.
+ */
 Game* initGame(void) {
     // Initialize zobrist tables 
     if (!zobristInitialized) {

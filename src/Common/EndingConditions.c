@@ -10,8 +10,13 @@
 
 
 
-// Find the king belonging to a given color
-Position findKingPosition(Game *game, Color color) //Find the position of king of specific color
+/**
+ * @brief Finds the board coordinates of the king for the specified color.
+ * @param game Pointer to the current Game state.
+ * @param color The color of the king to locate.
+ * @return Position of the king, or (-1, -1) if not found.
+ */
+Position findKingPosition(Game *game, Color color)
 {
     for (int i = 0; i < BOARD_SIZE; i++)
     {
@@ -25,8 +30,12 @@ Position findKingPosition(Game *game, Color color) //Find the position of king o
     return (Position){ .x = -1, .y = -1 }; // Should never happen
 }
 
-// Checks if the current player's king is in check
-bool inCheck(Game *game) //detect if the king of current game turn is attacked by enemy
+/**
+ * @brief Checks whether the current player's king is under attack.
+ * @param game Pointer to the current Game state.
+ * @return true if the current player's king is in check, false otherwise.
+ */
+bool inCheck(Game *game)
 {
     Color kingColor = game->currentPlayer;
     Position kingPos = findKingPosition(game, kingColor);
@@ -34,6 +43,11 @@ bool inCheck(Game *game) //detect if the king of current game turn is attacked b
     return isSquareAttacked(game, kingPos); //must answer ONE question only: Is the king's square currently attacked by any enemy piece? Only geometrically
     //It doesn't matter wheter the attack leave the other king in check or not
 }
+/**
+ * @brief Checks whether the current player is in checkmate.
+ * @param game Pointer to the current Game state.
+ * @return true if the current player has no legal moves to escape check, false otherwise.
+ */
 bool inCheckMate(Game *game)
 {
     if (!inCheck(game))
@@ -74,6 +88,11 @@ bool inCheckMate(Game *game)
 
     return true; // No legal moves to escape check  -----> checkmate
 }
+/**
+ * @brief Evaluates the board and returns the current GameStatus.
+ * @param game Pointer to the current Game state.
+ * @return The computed GameStatus (CHECKMATE, STALEMATE, draw variants, CHECK, or PLAYING).
+ */
 GameStatus computeGameStatus(Game *game)
 {
     if (inCheckMate(game)) return CHECKMATE;
@@ -85,9 +104,11 @@ GameStatus computeGameStatus(Game *game)
 }
 
 
-// Stalemate logic:
-// 1) King is NOT in check
-// 2) No legal moves available
+/**
+ * @brief Checks whether the current player is in stalemate.
+ * @param game Pointer to the current Game state.
+ * @return true if the player is not in check and has no legal moves, false otherwise.
+ */
 bool isStalemate(Game *game)
 {
     if (inCheck(game)) // If in check, cannot be stalemate
@@ -125,6 +146,11 @@ bool isStalemate(Game *game)
 
     return true; // No legal moves and king is not in check  -----> stalemate
 }
+/**
+ * @brief Checks whether the fifty-move draw threshold has been reached.
+ * @param game Pointer to the current Game state.
+ * @return true if halfMoveClock meets or exceeds FIFTY_MOVE_THRESHOLD, false otherwise.
+ */
 bool fiftyMovesRule(Game *game)
 {
     if(game->halfMoveClock >= FIFTY_MOVE_THRESHOLD)
@@ -135,11 +161,21 @@ bool fiftyMovesRule(Game *game)
     return false;
 
 }
+/**
+ * @brief Returns the light or dark color of a board square.
+ * @param row Row index (0-7).
+ * @param col Column index (0-7).
+ * @return WHITE for light squares, BLACK for dark squares.
+ */
 Color getSquareColor(int row,int col)
 {
     return ((row+col) %2 == 0 )? WHITE:BLACK;
 }
-//check for suffecient pieces for the player to win if both doesnt have that suffecient pieces we declare a draw.
+/**
+ * @brief Checks whether the remaining material is insufficient to force checkmate.
+ * @param game Pointer to the current Game state.
+ * @return true if the position is a material draw, false otherwise.
+ */
 bool isDeadPosition(Game *game)
 {
     short int knightW = 0, knightB = 0, bishopW = 0, bishopB = 0;
@@ -232,6 +268,11 @@ bool isDeadPosition(Game *game)
     
     return false;
 }
+/**
+ * @brief Checks whether the current position has occurred at least three times.
+ * @param game Pointer to the current Game state.
+ * @return true if threefold repetition is detected, false otherwise.
+ */
 bool isThreeFoldReptition(Game *game){
     int counter = 0;
     for(int i = 0 ; i  <game->hashCount ; i++){
