@@ -10,6 +10,10 @@ A two-player Chess game implemented in C with both an **SDL2 graphical interface
 
 **Developed by:** Youssef Essam ElDeen & Abdelwahhab Khaled (Computer Programming I Final Project, supervised by Prof. Dr. Marwan Torki & Eng. Karim Alaa).
 
+## Demo
+
+[Watch Gameplay Demo](demo/demo.mp4)
+
 ## Project Structure
 
 ```text
@@ -21,6 +25,7 @@ Chess-Master-CSED28-/
 ├── include/        # Header files
 ├── assets/         # Piece themes, UI textures, fonts, sound effects
 ├── cfg/            # Binary save slots (slot_1.bin - slot_8.bin)
+├── demo/           # Gameplay demo video
 ├── makefile        # Cross-platform build configuration
 └── README.md
 ```
